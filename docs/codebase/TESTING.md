@@ -57,5 +57,5 @@ Casos sin cobertura:
 
 - pom.xml:11 (`spring-boot-starter-test`) y pom.xml:13 (plugin Maven, sin configuración de surefire)
 - src/test/java/com/example/bank/customer/CustomerApiTest.java:8-26
-- src/main/resources/application.properties:3 (base de datos de producción, distinta de la de test)
+- src/main/resources/application.properties:3 (base de datos de la configuración principal, distinta de la de test)
 - Salida del scan, sección PERFORMANCE & TESTING (sin configuraciones de rendimiento ni cobertura)

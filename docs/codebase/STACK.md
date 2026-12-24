@@ -1,6 +1,6 @@
 # Stack tecnológico
 
-Análisis sobre el commit de código `07419ea3932d378f9e98528f72b3e2d3161ae720` (rama `main`).
+Análisis sobre el commit de código `6e30bbc4c57c8da0f92e250d75505dc2b3689934` (rama `main`).
 
 ## 1) Resumen de runtime
 
@@ -38,7 +38,7 @@ No hay dependencias de seguridad, observabilidad (actuator/micrometer), mensajer
 
 ## 4) Comandos clave
 
-Comandos estándar de Maven. **No ejecutados en este análisis**: el intento de verificar `java` y `mvn` fue denegado por permisos.
+Comandos estándar de Maven. **No ejecutados en este análisis**; no se ha verificado la instalación de `java` ni `mvn`.
 
 ```bash
 # [TODO] verificar: instalar dependencias y compilar

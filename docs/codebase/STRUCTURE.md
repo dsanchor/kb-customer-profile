@@ -8,8 +8,10 @@
 | `src/main/java/com/example/bank/customer/` | Código de la aplicación | Listado de `git ls-files` |
 | `src/main/resources/` | `application.properties` | src/main/resources/application.properties |
 | `src/test/java/com/example/bank/customer/` | Test de integración de la API | src/test/java/com/example/bank/customer/CustomerApiTest.java |
-| `.github/workflows/` | Workflow de generación de conocimiento (`.md` fuente y `.lock.yml` generado) | .github/workflows/generate-codebase-knowledge.md |
-| `.github/skills/acquire-codebase-knowledge/` | Skill usado por el workflow. No forma parte de la aplicación | Ruta del skill; SKILL.md |
+| `.github/workflows/` | Workflows de generación (`generate-codebase-knowledge.md` fuente y `.lock.yml` generado) y de publicación (`publish-codebase-docs.yml`) | .github/workflows/generate-codebase-knowledge.md; .github/workflows/publish-codebase-docs.yml |
+| `.github/skills/acquire-codebase-knowledge/` | Skill usado por el workflow. No forma parte de la aplicación. Sin versionar en este clon (`git status` muestra `?? .github/skills/`) | Ruta del skill; SKILL.md |
+| `.github/skills/map-repository-relationships/` | Skill usado para `docs/graph/`. Sin versionar en este clon | SKILL.md |
+| `docs/graph/` | Documento de relaciones entre componentes (`RELATIONSHIPS.md`) | docs/graph/RELATIONSHIPS.md |
 | `.github/aw/actions-lock.json` | Lock de acciones del workflow | `git ls-files` |
 | `docs/codebase/` | Documentación generada (estos siete ficheros) | Este directorio |
 | `.gitattributes` | Marca `*.lock.yml` como `linguist-generated` | .gitattributes |

@@ -1,6 +1,6 @@
 # Problemas conocidos del código
 
-Análisis sobre `07419ea3932d378f9e98528f72b3e2d3161ae720`. Solo se incluyen hallazgos verificables en el código o en la salida del scan.
+Análisis sobre `6e30bbc4c57c8da0f92e250d75505dc2b3689934`. Solo se incluyen hallazgos verificables en el código o en la salida del scan.
 
 ## 1) Riesgos principales (priorizados)
 
@@ -22,7 +22,7 @@ Análisis sobre `07419ea3932d378f9e98528f72b3e2d3161ae720`. Solo se incluyen hal
 | Base de datos H2 en fichero relativo | Configuración local | application.properties:3 | Ruta dependiente del directorio de arranque; no apta para varias instancias | [ASK USER] ¿Cuál es la base de datos de destino? |
 | Sin lint ni formato configurados | No hay ficheros de configuración | Raíz del repositorio (scan: LINTING) | Estilo inconsistente a medida que crece el código | Añadir formateador y linter |
 | Un único test de integración | Cobertura inicial | src/test/java/com/example/bank/customer/CustomerApiTest.java | Regresiones no detectadas en errores, `PUT` y validación | Ampliar tests (ver TESTING.md) |
-| Sin CI de build ni test | El único workflow genera documentación | .github/workflows/generate-codebase-knowledge.md | No hay verificación automática del código | [ASK USER] ¿Se requiere CI de build y test? |
+| Sin CI de build ni test | Los dos workflows generan o publican documentación; ninguno ejecuta `mvn` ni tests | .github/workflows/generate-codebase-knowledge.md; .github/workflows/publish-codebase-docs.yml | No hay verificación automática del código | [ASK USER] ¿Se requiere CI de build y test? |
 
 Los TODO/FIXME/HACK del scan (salida del scan, sección TODO) proceden de `.github/skills/acquire-codebase-knowledge/scripts/scan.py`, no del código de la aplicación. En `src/` no hay ninguno.
 
@@ -46,7 +46,7 @@ Los TODO/FIXME/HACK del scan (salida del scan, sección TODO) proceden de `.gith
 
 ## 5) Áreas frágiles o de alto churn
 
-- Historial de Git: un único commit (`07419ea Add codebase knowledge workflow`). El scan marca cada fichero con 1 cambio en 90 días, por lo que no hay señal de churn real.
+- Historial de Git: el clon es superficial (`git rev-parse --is-shallow-repository` = `true`) y solo expone un commit (`6e30bbc`). No hay historial suficiente para medir churn; el scan marca cada fichero con 1 cambio en 90 días.
 - Áreas sensibles por concentración de reglas (criterio de lectura, no de churn): `domain/Customer.java` (transiciones y estados) y `service/CustomerService.java` (existencia y transacciones).
 - Estrategia de cambio segura: añadir tests de error y de `PUT` antes de modificar `CustomerService` o `Customer`.
 
@@ -60,6 +60,7 @@ Los TODO/FIXME/HACK del scan (salida del scan, sección TODO) proceden de `.gith
 6. [ASK USER] ¿El contrato de la API debe seguir devolviendo la entidad JPA, o se requieren DTO de respuesta?
 7. [ASK USER] ¿Se requiere CI que ejecute build y test? ¿Qué formateador o linter se desea?
 8. [ASK USER] ¿El formato de `id` (`[A-Za-z0-9_-]{1,40}`, CustomerController.java:24) es intencionado y debe mantenerse?
+9. [ASK USER] ¿Qué documentos de `docs/codebase/` deben publicarse? El workflow publica ARCHITECTURE, CONVENTIONS, INTEGRATIONS, STACK y STRUCTURE (.github/workflows/publish-codebase-docs.yml:59-65); no publica CONCERNS.md ni TESTING.md.
 
 ## 7) Evidencia
 

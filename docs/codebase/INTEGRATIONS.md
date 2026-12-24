@@ -6,6 +6,8 @@
 |---------|------|-----------|-------------------------|------------|-----------|
 | API REST entrante `/api/v1/customers` | API (HTTP/JSON) | Crear, consultar y actualizar compliance de clientes | Ninguno configurado | Alta (según uso) [ASK USER] | api/CustomerController.java:20-21 |
 | Base de datos H2 (fichero) | Base de datos embebida | Almacenar la tabla `customers` | Usuario/contraseña por defecto de Spring Boot [TODO] | Alta (según uso) [ASK USER] | src/main/resources/application.properties:3 |
+| Azure Blob Storage, contenedores `github-knowledge` y `graph-knowledge` (solo CI) | Almacenamiento de objetos externo | Publicar `ARCHITECTURE.md`, `CONVENTIONS.md`, `INTEGRATIONS.md`, `STACK.md`, `STRUCTURE.md` y `RELATIONSHIPS.md` en push a `main` | OIDC federado (`azure/login@v2`, `id-token: write`); cuenta en variables del repositorio | [ASK USER] | .github/workflows/publish-codebase-docs.yml:14, 44-48, 58, 81-89, 121, 132-134 |
+| Motor Copilot y skills de un repositorio externo (solo generación) | Agente de IA y skills fijados por SHA | Generar `docs/codebase/` y `docs/graph/` | Permiso `copilot-requests: write`; skills fijados en el workflow | Baja (solo CI) | .github/workflows/generate-codebase-knowledge.md:5, 9, 12, 14 |
 
 No se han encontrado clientes HTTP salientes (`RestTemplate`, `WebClient`, `HttpClient`, `RestClient` o Feign), colas de mensajes, ni servicios externos en `src/` ni en `pom.xml`.
 
@@ -19,7 +21,9 @@ No se han encontrado clientes HTTP salientes (`RestTemplate`, `WebClient`, `Http
 
 ## 3) Secretos y credenciales
 
-- Fuentes de credenciales: ninguna definida en el repositorio.
+- Fuentes de credenciales de la aplicación: ninguna definida en el repositorio.
+- Variables de repositorio usadas por la publicación (solo nombres; los valores no están en el repositorio): `BRAIN_AZURE_CLIENT_ID`, `BRAIN_AZURE_TENANT_ID`, `BRAIN_AZURE_SUBSCRIPTION_ID`, `BRAIN_STORAGE_ACCOUNT_NAME`, `BRAIN_GRAPH_STORAGE_ACCOUNT_NAME` (.github/workflows/publish-codebase-docs.yml:29-33).
+- Referencia comentada e inactiva a un secreto `KNOWLEDGE_BASE_READ_TOKEN` (.github/workflows/generate-codebase-knowledge.md:13, 15).
 - Comprobación de credenciales en código: no hay contraseñas ni tokens en `application.properties`, `pom.xml` ni `src/`.
 - Rotación o ciclo de vida: no aplica en el repositorio. [TODO] Confirmar cómo se gestiona la contraseña de la base de datos en despliegue.
 
@@ -37,6 +41,8 @@ No se han encontrado clientes HTTP salientes (`RestTemplate`, `WebClient`, `Http
 
 ## 6) Evidencia
 
+- .github/workflows/publish-codebase-docs.yml:3-10, 14, 29-33, 44-48, 58-65, 81-89, 111-144
+- .github/workflows/generate-codebase-knowledge.md:5, 9, 12-15
 - pom.xml:7-10 (dependencias web, JPA, validación y H2)
 - src/main/resources/application.properties:2-5
 - src/main/java/com/example/bank/customer/api/CustomerController.java:20-46

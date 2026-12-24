@@ -43,7 +43,7 @@ Trazado de `POST /api/v1/customers`:
 | Inyección por constructor | api/CustomerController.java:33; service/CustomerService.java:14 | Dependencias explícitas y `final` |
 | DTO como `record` | api/CustomerController.java:23-30 | Entradas inmutables con validación declarativa |
 | Bloqueo optimista | domain/Customer.java:37-38 (`@Version`) | Control de versiones en la entidad |
-| Enum persistido como texto | domain/Customer.java:25-33 (`@Enumerated(STRING)`) | Estados legibles en la base de datos |
+| Enum persistido como texto | domain/Customer.java:26-34 (`@Enumerated(STRING)`) | Estados legibles en la base de datos |
 | Método de dominio para cambio de estado | domain/Customer.java:52-56 (`updateCompliance`) | Encapsula la mutación de estado |
 | Transacción por servicio | service/CustomerService.java:16, 22, 27 | Límites de transacción en la capa de servicio |
 
