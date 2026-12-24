@@ -1,6 +1,6 @@
 # Problemas conocidos del código
 
-Análisis sobre `6e30bbc4c57c8da0f92e250d75505dc2b3689934`. Solo se incluyen hallazgos verificables en el código o en la salida del scan.
+Análisis sobre `cd1c9c5be0a11761b4859a035a9bbd8d5bf53595`. Solo se incluyen hallazgos verificables en el código o en la salida del scan.
 
 ## 1) Riesgos principales (priorizados)
 
@@ -46,7 +46,7 @@ Los TODO/FIXME/HACK del scan (salida del scan, sección TODO) proceden de `.gith
 
 ## 5) Áreas frágiles o de alto churn
 
-- Historial de Git: el clon es superficial (`git rev-parse --is-shallow-repository` = `true`) y solo expone un commit (`6e30bbc`). No hay historial suficiente para medir churn; el scan marca cada fichero con 1 cambio en 90 días.
+- Historial de Git: el clon es superficial (`git rev-parse --is-shallow-repository` = `true`) y solo expone un commit (`cd1c9c5`). No hay historial suficiente para medir churn; el scan marca cada fichero con 1 cambio en 90 días.
 - Áreas sensibles por concentración de reglas (criterio de lectura, no de churn): `domain/Customer.java` (transiciones y estados) y `service/CustomerService.java` (existencia y transacciones).
 - Estrategia de cambio segura: añadir tests de error y de `PUT` antes de modificar `CustomerService` o `Customer`.
 

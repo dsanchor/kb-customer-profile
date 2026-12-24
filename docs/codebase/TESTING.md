@@ -45,7 +45,7 @@ Casos sin cobertura:
 
 - Aproximación principal: no hay mocks. La aplicación completa se levanta con H2 en memoria (`jdbc:h2:mem:customers-test;DB_CLOSE_DELAY=-1`, CustomerApiTest.java:15).
 - Garantías de aislamiento: no hay limpieza entre tests. El test usa el id fijo `C100`. Si se añaden tests que creen el mismo id en el mismo contexto, pueden fallar por el 409 de `CustomerService.java:18`. [TODO] confirmar al añadir tests.
-- Fallo habitual en estos tests: un cambio de esquema o de validación rompe el contexto completo, no solo el caso afectado.
+- Fallo habitual en estos tests: [TODO] no hay historial de fallos en el repositorio.
 
 ## 5) Cobertura y señales de calidad
 

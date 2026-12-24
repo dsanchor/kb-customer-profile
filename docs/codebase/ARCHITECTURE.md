@@ -3,7 +3,7 @@
 ## 1) Estilo arquitectónico
 
 - Estilo principal: en capas (api → service → repository → entidad JPA) dentro de un monolito Spring Boot.
-- Justificación: los paquetes `api`, `service`, `repository` y `domain` existen por separado, y el controlador depende solo del servicio (`CustomerController.java:4`, `CustomerService.java:14`).
+- Justificación: los paquetes `api`, `service`, `repository` y `domain` existen por separado, y el controlador depende del servicio y no importa repositorios (`CustomerController.java:3-4`, `CustomerService.java:14`).
 - Restricciones principales:
   - Sesión JPA cerrada tras la transacción (`spring.jpa.open-in-view=false`, `application.properties:5`).
   - Esquema generado por Hibernate (`spring.jpa.hibernate.ddl-auto=update`, `application.properties:4`), sin herramienta de migración en `pom.xml`.

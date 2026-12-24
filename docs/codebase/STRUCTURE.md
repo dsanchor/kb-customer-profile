@@ -28,8 +28,8 @@ Un único módulo Maven. Las capas están organizadas por paquete bajo `com.exam
 
 | Límite | Qué contiene | Qué no debe contener (según el código actual) |
 |--------|--------------|-----------------------------------------------|
-| `api` (`CustomerController.java`) | Endpoints REST, DTOs de entrada como `record` | Acceso directo a repositorios. El controlador solo importa `CustomerService` (línea 4) |
-| `service` (`CustomerService.java`) | Reglas de existencia (409/404) y transacciones | Anotaciones HTTP o de web |
+| `api` (`CustomerController.java`) | Endpoints REST, DTOs de entrada como `record` | Acceso directo a repositorios. Ningún import de `repository`; el controlador importa `Customer` (línea 3) y `CustomerService` (línea 4) |
+| `service` (`CustomerService.java`) | Reglas de existencia (409/404) y transacciones | Anotaciones de capa web como `@RestController` o `@RequestMapping`. Lanza `ResponseStatusException` con `HttpStatus` (`CustomerService.java:5, 8, 18, 24`) |
 | `domain` (`Customer.java`) | Entidad JPA y enums de estado, KYC y riesgo | Lógica de transporte o de repositorio |
 | `repository` (`CustomerRepository.java`) | Interfaz `JpaRepository<Customer, String>` | Lógica de negocio |
 
