@@ -5,7 +5,7 @@ Document ID: github:dsanchor/kb-customer-profile:docs/graph/RELATIONSHIPS.md
 Source: github, dsanchor/kb-customer-profile
 Repository: https://github.com/dsanchor/kb-customer-profile
 Source document: docs/graph/RELATIONSHIPS.md
-Analyzed commit: 776841b73999877ac5352fb807d5ee2f7c449652
+Analyzed commit: f69ea215bb8a6c4149ee4449bc547bf6aa120230
 Extraction date: 2026-12-24
 Relationship count: 2
 
