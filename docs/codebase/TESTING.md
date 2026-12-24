@@ -3,7 +3,7 @@
 ## 1) Stack de test y comandos
 
 - Framework principal: JUnit 5 (`org.junit.jupiter.api.Test`, CustomerApiTest.java:8) con Spring Boot Test (`spring-boot-starter-test`, pom.xml:11).
-- Herramientas de aserción y mocking: MockMvc con `status()` y `jsonPath()` (CustomerApiTest.java:4-5, 24-26). No se usa Mockito de forma explícita.
+- Herramientas de aserción y mocking: MockMvc con `status()` y `jsonPath()` (CustomerApiTest.java:5-6, 24-26). No se usa Mockito de forma explícita.
 - Comandos (no ejecutados en este análisis):
 
 ```bash
@@ -45,7 +45,6 @@ Casos sin cobertura:
 
 - Aproximación principal: no hay mocks. La aplicación completa se levanta con H2 en memoria (`jdbc:h2:mem:customers-test;DB_CLOSE_DELAY=-1`, CustomerApiTest.java:15).
 - Garantías de aislamiento: no hay limpieza entre tests. El test usa el id fijo `C100`. Si se añaden tests que creen el mismo id en el mismo contexto, pueden fallar por el 409 de `CustomerService.java:18`. [TODO] confirmar al añadir tests.
-- Fallo habitual en estos tests: un cambio de esquema o de validación rompe el contexto completo, no solo el caso afectado.
 
 ## 5) Cobertura y señales de calidad
 
