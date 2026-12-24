@@ -1,13 +1,13 @@
 # Problemas conocidos del código
 
-Análisis sobre `776841b73999877ac5352fb807d5ee2f7c449652`. Solo se incluyen hallazgos verificables en el código o en la salida del scan.
+Análisis sobre `f69ea215bb8a6c4149ee4449bc547bf6aa120230`. Solo se incluyen hallazgos verificables en el código o en la salida del scan.
 
 ## 1) Riesgos principales (priorizados)
 
 | Severidad | Problema | Evidencia | Impacto | Acción sugerida |
 |-----------|----------|-----------|---------|-----------------|
 | Alta | Sin autenticación ni autorización en la API | pom.xml (sin starter de seguridad); api/CustomerController.java:35-46 | Cualquier cliente que alcance el puerto 8101 puede crear, consultar y cambiar estados de cumplimiento | [ASK USER] ¿Qué control de acceso se requiere? Añadir Spring Security |
-| Alta | `PUT /{id}/compliance` permite cualquier combinación de estados sin reglas de transición | domain/Customer.java:52-56; service/CustomerService.java:27-31; api/CustomerController.java:44-46 | Un cliente puede pasar a `CLOSED` o `EXPIRED` sin validaciones ni trazabilidad | [ASK USER] ¿Qué transiciones son válidas? Añadir validación en el dominio |
+| Alta | `PUT /{id}/compliance` permite cualquier combinación de estados sin reglas de transición | domain/Customer.java:52-56; service/CustomerService.java:27-31; api/CustomerController.java:44-46 | Un cliente puede pasar a `CLOSED` (estado) o a `EXPIRED` (KYC) sin validaciones ni trazabilidad | [ASK USER] ¿Qué transiciones son válidas? Añadir validación en el dominio |
 | Media | Sin auditoría ni logs de cambios de compliance | Sin `Logger` en src/ (ver CONVENTIONS.md) | No hay registro de quién cambió qué | [ASK USER] ¿Qué auditoría se requiere? |
 | Media | Entidad JPA expuesta como respuesta de la API | api/CustomerController.java:36, 42, 45-46 | Acopla contrato y persistencia; expone `version` y `createdAt` | Introducir DTO de respuesta |
 | Media | Comprobación no atómica antes de insertar | service/CustomerService.java:18-19 | Dos peticiones concurrentes con el mismo `id` pueden competir; comportamiento no probado [TODO] | Confiar en la restricción de clave primaria y capturar la excepción, o usar bloqueo. Probar |
@@ -46,7 +46,7 @@ Los TODO/FIXME/HACK del scan (salida del scan, sección TODO) proceden de `.gith
 
 ## 5) Áreas frágiles o de alto churn
 
-- Historial de Git: el clon es superficial (`git rev-parse --is-shallow-repository` = `true`) y solo expone un commit (`776841b`). No hay historial suficiente para medir churn; el scan marca cada fichero con 1 cambio en 90 días.
+- Historial de Git: el clon es superficial (`git rev-parse --is-shallow-repository` = `true`) y solo expone un commit (`f69ea21`). No hay historial suficiente para medir churn; el scan marca cada fichero con 1 cambio en 90 días.
 - Áreas sensibles por concentración de reglas (criterio de lectura, no de churn): `domain/Customer.java` (transiciones y estados) y `service/CustomerService.java` (existencia y transacciones).
 - Estrategia de cambio segura: añadir tests de error y de `PUT` antes de modificar `CustomerService` o `Customer`.
 
